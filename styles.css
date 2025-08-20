@@ -1,0 +1,264 @@
+/* =========
+   Renk paleti (pembe yok)
+   ========= */
+:root{
+  --bg: #f4fff7;
+  --surface: #ffffff;
+  --text: #0f2e25;
+  --muted: #567168;
+  --primary: #1aa768;      /* canlı yeşil */
+  --primary-600:#118250;
+  --accent: #ffd166;       /* sarı */
+  --accent2:#ff8c42;       /* turuncu */
+  --grad-1:#c9f5dc;
+  --grad-2:#fff6dc;
+  --shadow: 0 10px 25px rgba(0,0,0,.08);
+}
+
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  font-family: 'Poppins', system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  background: linear-gradient(180deg, var(--grad-1), var(--grad-2)) fixed;
+  color: var(--text);
+  line-height: 1.6;
+}
+
+img{max-width:100%; display:block; height:auto; border-radius:16px}
+.container{width:min(1120px, 92%); margin-inline:auto}
+.section{padding: clamp(56px, 8vw, 96px) 0}
+.center{text-align:center}
+.muted{color: var(--muted)}
+.sig{font-family: 'Merriweather', serif; font-size: 1.1rem; margin-top: 12px}
+
+.site-header{
+  position: sticky; top:0; z-index:100;
+  background: rgba(255,255,255,.75); backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(0,0,0,.06);
+}
+.site-header .container{display:flex; align-items:center; justify-content:space-between; padding:14px 0}
+.logo{display:flex; align-items:center; gap:10px; text-decoration:none; color:inherit}
+.logo-mark{font-size:28px}
+.logo-text{font-weight:700}
+.logo-sub{font-size:.9rem; color:var(--muted); margin-left:4px}
+
+.nav-toggle{display:none; background:none; border:none; font-size:28px}
+.menu{display:flex; gap:18px; list-style:none; margin:0; padding:0; align-items:center}
+.menu a{color:inherit; text-decoration:none; padding:8px 10px; border-radius:10px}
+.menu a:hover{background: rgba(0,0,0,.04)}
+
+.btn{display:inline-block; padding:12px 18px; border-radius:14px; text-decoration:none; cursor:pointer; transition: transform .08s ease, box-shadow .2s ease, background .2s ease}
+.btn:hover{transform: translateY(-1px)}
+.btn:active{transform: translateY(0)}
+.btn-primary{
+  background: linear-gradient(135deg, var(--primary), #25c07b);
+  color:#fff; box-shadow: 0 8px 18px rgba(21,160,106,.25)
+}
+.btn-primary:hover{background: var(--primary-600)}
+.btn-ghost{border:1px solid rgba(0,0,0,.1); color:var(--text); background:#fff}
+.btn.full{width:100%}
+
+/* HERO */
+.hero{position:relative; overflow:hidden}
+.grid-2{display:grid; gap:28px; align-items:center}
+.hero-grid{grid-template-columns: 1fr 1.1fr}
+
+.hero-photo{position:relative; transform: translateZ(0); will-change: transform}
+.hero-photo img{
+  border-radius:24px;
+  box-shadow: 0 22px 44px rgba(17,130,80,.20);
+  animation: float 9s ease-in-out infinite;
+}
+@keyframes float{
+  0%,100%{transform: translateY(0)}
+  50%{transform: translateY(-6px)}
+}
+.badge{
+  position:absolute; bottom:12px; left:12px;
+  background: #0f2e25; color:#fff; padding:8px 12px; border-radius:999px; font-size:.85rem; opacity:.9;
+}
+
+.hero-title{
+  font-size: clamp(2.6rem, 5.2vw, 3.7rem);
+  font-weight: 700;
+  margin: 0;
+  color: var(--primary);
+}
+.hero-sub{
+  font-size: clamp(1.2rem, 2.4vw, 1.8rem);
+  margin: 6px 0 12px;
+  color: var(--accent2);
+}
+.hero-desc{margin: 0 0 12px; color: var(--text)}
+
+/* Sosyal butonlar */
+.socials{display:flex; gap:12px; margin:10px 0 4px}
+.social{
+  width:48px; height:48px; border-radius:50%; display:grid; place-items:center;
+  background:#fff; border:2px solid var(--primary); color: var(--primary);
+  box-shadow: 0 6px 12px rgba(21,160,106,.20);
+  transition: transform .15s ease, background .2s ease, color .2s ease, border-color .2s ease
+}
+.social:hover{transform: translateY(-2px); background: var(--primary); color:#fff; border-color: var(--primary-600)}
+.social svg{width:22px; height:22px; fill:currentColor}
+
+/* İstatistikler */
+.stats{display:flex; gap:18px; margin-top:14px; flex-wrap:wrap}
+.stat{background:var(--surface); padding:14px 16px; border-radius:14px; box-shadow: var(--shadow); min-width:110px; text-align:center}
+.stat-num{font-weight:700; font-size:1.6rem; color:var(--primary)}
+.stat-label{font-size:.9rem; color:var(--muted)}
+
+/* Dalga alt kenar */
+.wave{position:absolute; inset:auto 0 -1px 0; height:48px; background:
+ radial-gradient(120px 24px at 10% 0, rgba(0,0,0,.06), transparent 60%),
+ radial-gradient(120px 24px at 50% 0, rgba(0,0,0,.06), transparent 60%),
+ radial-gradient(120px 24px at 90% 0, rgba(0,0,0,.06), transparent 60%);
+}
+
+/* Hakkımda */
+/* Hakkımda kısmı yan yana */
+.about .container.grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr; /* İki eşit kolon */
+  gap: 20px; /* İki div arası boşluk */
+  align-items: start; /* Üstte hizalanmasını sağlar */
+}
+
+/* Resim responsive */
+.about-image img {
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+}
+
+/* Küçük ekranlarda alt alta gelsin */
+@media (max-width: 768px) {
+  .about .container.grid-2 {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+/* Kartlar */
+.cards{display:grid; grid-template-columns: repeat(3,1fr); gap:22px}
+.card{background:var(--surface); border-radius:16px; box-shadow: var(--shadow); overflow:hidden; display:flex; flex-direction:column}
+.card .icon{font-size:28px; width:48px; height:48px; display:grid; place-items:center; background:#ecfff5; color:var(--primary); border-radius:12px; margin:18px 18px 0}
+.card h3{margin:14px 18px 6px}
+.card p{margin:0 18px 10px}
+.card .list{list-style: none; padding:0 18px 10px; margin:0}
+.card .list li{padding:6px 0; border-bottom:1px dashed rgba(0,0,0,.08)}
+.card .list li:last-child{border-bottom:none}
+.card .link{margin:12px 18px 18px; color:var(--primary); text-decoration:none; font-weight:600}
+
+/* Programlar */
+.programs-grid{display:grid; grid-template-columns: repeat(3,1fr); gap:22px}
+.program{position:relative; overflow:hidden; border-radius:16px; box-shadow: var(--shadow)}
+.program img{display:block; width:100%; height:auto}
+.program .content{position:absolute; inset:auto 10px 10px 10px; background: rgba(0,0,0,.55); color:#fff; padding:12px 14px; border-radius:12px}
+.program .tag{display:inline-block; background:var(--accent); color:#222; padding:4px 8px; border-radius:999px; font-size:.8rem; margin-top:6px}
+
+/* Slider */
+.testimonials .slider{position:relative; overflow:hidden; margin-top:14px}
+.slides{display:flex; transition: transform .5s ease}
+.slide{min-width:100%; padding:18px; background:var(--surface); border-radius:16px; box-shadow: var(--shadow)}
+.slide blockquote{font-size:1.1rem; margin:0 0 8px}
+.slide figcaption{color:var(--muted)}
+.slide-btn{position:absolute; top:50%; transform: translateY(-50%); background:#fff; border:none; width:44px; height:44px; border-radius:50%; box-shadow: var(--shadow); cursor:pointer}
+.slide-btn.prev{left:10px}
+.slide-btn.next{right:10px}
+
+/* Blog */
+.blog .padded{padding:12px 18px}
+
+/* İletişim */
+.contact .contact-list{list-style:none; padding:0; margin:0 0 14px; display:grid; gap:6px}
+.map iframe{width:100%; height:240px; border:0; border-radius:12px}
+.contact-form{background:var(--surface); padding:18px; border-radius:16px; box-shadow: var(--shadow)}
+.form-row{display:grid; gap:6px; margin-bottom:12px}
+input, select, textarea{border:1px solid rgba(0,0,0,.1); border-radius:12px; padding:12px 14px; font:inherit; background:#fff}
+input:focus, select:focus, textarea:focus{outline:2px solid rgba(26,167,104,.25)}
+.error{color:#c0392b; font-size:.85rem; min-height:18px}
+.form-note{color:var(--muted); font-size:.85rem}
+.form-success{margin-top:10px; color:var(--primary-600); font-weight:600}
+.contact .container.grid-2 {display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: start; }
+
+/* Responsive: küçük ekranlarda alt alta gelsin */
+@media (max-width: 768px) {
+  .contact .container.grid-2 {
+    grid-template-columns: 1fr; /* Tek kolon */
+  }
+} 
+/* Form yüksekliğini kısaltmak için */
+.contact-form {
+  padding: 10px; /* Önce 18px idi, biraz azalttık */
+}
+
+/* Mesaj alanını biraz kısalt */
+.contact-form textarea {
+  rows: 3; /* Önce 5 satırdı */
+}
+
+
+/* Footer */
+.site-footer{background:#0f2e25; color:#e9f4f0; padding-top:28px}
+.footer-grid{display:grid; grid-template-columns: 1.2fr .8fr 1fr; gap:22px}
+.footer-links{list-style:none; padding:0; margin:0; display:grid; gap:8px}
+.footer-links a{color:#e9f4f0; opacity:.9; text-decoration:none}
+.footer-links a:hover{opacity:1}
+.newsletter{display:flex; gap:8px}
+.newsletter input{flex:1}
+.copy{border-top:1px solid rgba(255,255,255,.1); margin-top:20px; padding:14px 0; text-align:center; color:#bfe6da}
+
+/* WhatsApp FAB */
+.whatsapp{
+  position: fixed; right:18px; bottom:18px; width:56px; height:56px; border-radius:50%;
+  display:grid; place-items:center; background:#25D366; color:#fff; text-decoration:none; font-size:26px; box-shadow: 0 10px 20px rgba(0,0,0,.2)
+}
+
+/* Kenar sticker meyveler (daha canlı) */
+.fruit-sides{position:fixed; inset:0; pointer-events:none; z-index:-1}
+.fruit{
+  position:absolute; top:var(--y); font-size:36px; opacity:.45;
+  filter: saturate(1.8) drop-shadow(0 6px 10px rgba(0,0,0,.18));
+  animation: bobY var(--d,6s) ease-in-out infinite, swayX calc(var(--d,6s) * .9) ease-in-out infinite;
+}
+.fruit.left{left:12px}
+.fruit.right{right:12px}
+@keyframes bobY{
+  0%,100%{transform: translateY(0)}
+  50%{transform: translateY(-12px)}
+}
+@keyframes swayX{
+  0%,100%{transform: translateX(0)}
+  50%{transform: translateX(12px)}
+}
+
+/* Arka plan yüzen meyveler */
+.floaters{position:fixed; inset:0; pointer-events:none; z-index:-2}
+.floater{
+  position:absolute; left:var(--x); bottom:-60px; font-size:36px; opacity:.3;
+  filter: saturate(1.7) drop-shadow(0 4px 8px rgba(0,0,0,.16));
+  animation: floatUp var(--d) linear infinite;
+}
+@keyframes floatUp{from{transform: translateY(0) rotate(0)} to{transform: translateY(-120vh) rotate(360deg)}}
+
+/* Reveal animasyonu */
+.reveal{opacity:0; transform: translateY(16px); transition: opacity .6s ease, transform .6s ease}
+.reveal.visible{opacity:1; transform: none}
+
+/* Responsive */
+@media (max-width: 980px){
+  .grid-2{grid-template-columns:1fr}
+  .hero-grid{grid-template-columns:1fr}
+  .cards, .programs-grid{grid-template-columns:1fr 1fr}
+  .stats{gap:12px}
+}
+@media (max-width: 680px){
+  .menu{display:none; position:absolute; right:12px; top:64px; flex-direction:column; background:#fff; padding:10px; border-radius:12px; box-shadow: var(--shadow)}
+  .nav-toggle{display:block}
+  .cards, .programs-grid{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr}
+}
+
+/* Küçük dokunuşlar */
+.menu a.btn-primary{padding:10px 14px}
